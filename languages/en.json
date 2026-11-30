@@ -1,0 +1,17 @@
+{
+  "TVRN": {
+    "Title": "Tavern Games",
+    "OpenGames": "Open Tavern Games",
+    "SelectGame": "Choose your game, traveller...",
+    "YourGold": "Your Gold",
+    "Bet": "Place Bet",
+    "Roll": "Roll",
+    "Deal": "Deal",
+    "NewGame": "New Game",
+    "Win": "You win",
+    "Lose": "You lose",
+    "Push": "Push — no winner",
+    "Bust": "Bust!",
+    "Rules": "Rules"
+  }
+}

@@ -1,39 +1,17 @@
 {
   "id": "pf2e-tavern-games",
-  "title": "PF2E Tavern Games",
-  "description": "Mini-games and entertainment options for tavern scenes in Pathfinder 2nd Edition campaigns.",
+  "title": "PF2e Tavern Games",
+  "description": "Playable Golarion-themed gambling games for the PF2e system. Includes dice and card games found in taverns across the Inner Sea.",
   "version": "1.0.0",
-  "library": false,
-  "authors": [
-    {
-      "name": "LoreRealm",
-      "email": "",
-      "url": ""
-    }
-  ],
   "compatibility": {
-    "minimum": "14.371",
-    "verified": "14.371",
-    "maximum": "15"
+    "minimum": "11",
+    "verified": "14"
   },
-  "engines": {
-    "pf2e": {
-      "minimum": "6.1.0",
-      "verified": "6.1.0"
-    }
-  },
-  "scripts": [],
-  "esmodules": [
-    "module.js"
+  "authors": [{ "name": "PF2e Tavern Games" }],
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/tavern-games.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "languages/en.json" }
   ],
-  "styles": [
-    "styles.css"
-  ],
-  "systems": [],
-  "packs": [],
-  "languages": [],
-  "localizations": [],
-  "url": "",
-  "manifest": "",
-  "download": ""
+  "system": ["pf2e"]
 }

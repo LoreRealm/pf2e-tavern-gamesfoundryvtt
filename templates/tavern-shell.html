@@ -1,0 +1,106 @@
+{{! Tavern Games Shell }}
+<div class="tvrn-shell">
+
+  {{#if noActors}}
+    <div class="tvrn-actor-gate">
+      <i class="fas fa-user-slash"></i>
+      <p>You don't own any characters to gamble with. Ask your GM to give you ownership of a character first.</p>
+    </div>
+
+  {{else if needsActorSelect}}
+    <div class="tvrn-actor-gate">
+      <i class="fas fa-coins"></i>
+      <p>Choose which character's coin pouch to wager from:</p>
+      <select class="tvrn-actor-select">
+        <option value="" disabled selected>Select a character...</option>
+        {{#each ownedActors}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+      {{#if gmFree}}
+        <div class="tvrn-gm-free-badge"><i class="fas fa-crown"></i> GM Free Play Active — you won't lose gold</div>
+      {{/if}}
+    </div>
+
+  {{else if activeGame}}
+    <div class="tvrn-back-bar">
+      <button type="button" class="tvrn-back"><i class="fas fa-arrow-left"></i> Back to Games</button>
+      <span class="tvrn-actor-pill"><i class="fas fa-user"></i> {{actor.name}}</span>
+      <span class="tvrn-gold-pill"><i class="fas fa-coins"></i> {{gold}} gp</span>
+    </div>
+    <div class="tvrn-game-mount"></div>
+
+  {{else if previewGame}}
+    {{! ── Game preview / how to play screen ── }}
+    <div class="tvrn-preview">
+      <div class="tvrn-preview-header" style="--guild-accent:transparent;">
+        <div class="tvrn-preview-icon"><i class="{{previewGame.icon}}"></i></div>
+        <div class="tvrn-preview-title">
+          <h2>{{previewGame.label}}</h2>
+          <p class="tvrn-preview-origin">{{previewGame.origin}}</p>
+        </div>
+      </div>
+
+      <div class="tvrn-preview-body">
+        <h3 class="tvrn-preview-rules-title"><i class="fas fa-scroll"></i> How to Play</h3>
+        <ol class="tvrn-preview-rules">
+          {{#each previewGame.howToPlay}}
+            <li>{{{this}}}</li>
+          {{/each}}
+        </ol>
+      </div>
+
+      <div class="tvrn-preview-footer">
+        <div class="tvrn-wallet-row">
+          <span class="tvrn-actor-pill"><i class="fas fa-user"></i> {{actor.name}}</span>
+          <span class="tvrn-gold-pill"><i class="fas fa-coins"></i> {{gold}} gp on hand</span>
+        </div>
+        {{#if gmFree}}
+          <div class="tvrn-gm-free-badge"><i class="fas fa-crown"></i> GM Free Play Active</div>
+        {{/if}}
+        <div class="tvrn-preview-actions">
+          <button type="button" class="tvrn-btn-secondary tvrn-preview-back"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="button" class="tvrn-btn-primary tvrn-preview-play"><i class="{{previewGame.icon}}"></i> Play {{previewGame.label}}</button>
+        </div>
+      </div>
+    </div>
+
+  {{else}}
+    <div class="tvrn-lobby">
+      <div class="tvrn-lobby-header">
+        <h2 class="tvrn-lobby-title"><i class="fas fa-dice-d20"></i> The Gaming Table</h2>
+        <p class="tvrn-lobby-sub">Choose your game, traveller. The house keeps no secrets — only gold.</p>
+        <div class="tvrn-wallet-row">
+          <button type="button" class="tvrn-actor-pill clickable tvrn-change-actor" title="Switch character">
+            <i class="fas fa-user"></i> {{actor.name}}
+          </button>
+          <div class="tvrn-gold-pill large"><i class="fas fa-coins"></i> {{gold}} gp on hand</div>
+        </div>
+        {{#if coinBreakdown}}
+          <div class="tvrn-coin-breakdown">{{coinBreakdown}}</div>
+        {{/if}}
+        {{#if gmFree}}
+          <div class="tvrn-gm-free-badge"><i class="fas fa-crown"></i> GM Free Play Active</div>
+        {{/if}}
+      </div>
+
+      <div class="tvrn-game-grid">
+        {{#each games}}
+          <div class="tvrn-game-card" data-game-id="{{this.id}}">
+            <div class="tvrn-game-card-icon"><i class="{{this.icon}}"></i></div>
+            <div class="tvrn-game-card-info">
+              <div class="tvrn-game-card-name">{{this.label}}</div>
+              <div class="tvrn-game-card-sub">{{this.sub}}</div>
+            </div>
+            <div class="tvrn-game-card-arrow"><i class="fas fa-chevron-right"></i></div>
+          </div>
+        {{/each}}
+      </div>
+
+      <div class="tvrn-lobby-footer">
+        <small>Click a game to learn the rules before you play. Results posted to chat.</small>
+      </div>
+    </div>
+  {{/if}}
+
+</div>

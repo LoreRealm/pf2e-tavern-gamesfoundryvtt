@@ -1,0 +1,39 @@
+{
+  "id": "pf2e-tavern-games",
+  "title": "PF2E Tavern Games",
+  "description": "Mini-games and entertainment options for tavern scenes in Pathfinder 2nd Edition campaigns.",
+  "version": "1.0.0",
+  "library": false,
+  "authors": [
+    {
+      "name": "LoreRealm",
+      "email": "",
+      "url": ""
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371",
+    "maximum": "15"
+  },
+  "engines": {
+    "pf2e": {
+      "minimum": "6.1.0",
+      "verified": "6.1.0"
+    }
+  },
+  "scripts": [],
+  "esmodules": [
+    "module.js"
+  ],
+  "styles": [
+    "styles.css"
+  ],
+  "systems": [],
+  "packs": [],
+  "languages": [],
+  "localizations": [],
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

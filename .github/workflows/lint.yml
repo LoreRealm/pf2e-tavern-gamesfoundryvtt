@@ -1,4 +1,4 @@
-name: Lint and Diagnose
+﻿name: Lint and Diagnose
 
 on:
   push:
@@ -10,16 +10,24 @@ on:
     types:
       - completed
 
+# Workflow level stays read-only; elevated permissions are granted per job.
 permissions:
-  contents: write
-  issues: write
+  contents: read
+  issues: read
   actions: read
 
 jobs:
   lint:
     if: github.event_name != 'workflow_run'
+    permissions:
+      contents: write
     uses: LoreRealm/workflow-backups/.github/workflows/megalinter.yml@main
 
   diagnose:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    permissions:
+      issues: write
+      actions: read
     uses: LoreRealm/workflow-backups/.github/workflows/diagnose-failure.yml@main
+    with:
+      run-id: ${{ github.event.workflow_run.id }}

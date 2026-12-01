@@ -89,7 +89,7 @@ jobs:
                   name: `v${version}`,
                   body: releaseNotes,
                   draft: false,
-                  make_latest: true
+                  make_latest: "true"
                 });
                 core.info(`Created and published release v${version}`);
               }
@@ -103,7 +103,7 @@ jobs:
                   name: `v${version}`,
                   body: releaseNotes,
                   draft: false,
-                  make_latest: true
+                  make_latest: "true"
                 });
                 core.info(`Created and published release v${version}`);
               } else {

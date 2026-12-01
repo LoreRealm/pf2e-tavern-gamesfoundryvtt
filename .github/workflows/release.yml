@@ -53,6 +53,7 @@ jobs:
           "
 
       - name: Create Release
+        id: create_release
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -121,15 +122,15 @@ jobs:
       - name: Build ZIP
         run: |
           # Create zip of module folder (excluding .github, node_modules, etc)
-          cd $(dirname module.json)
-          zip -r ../module.zip . -x "*.git*" "node_modules/*" "test/*"
+          cd "${GITHUB_WORKSPACE}"
+          zip -r "pf2e-tavern-games.zip" scripts/ styles/ languages/ templates/ module.json -x "*.git*" "node_modules/*"
 
       - name: Upload Release Asset
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          upload_url: ${{ steps.create-release.outputs.upload_url }}
-          asset_path: ../module.zip
-          asset_name: module-${{ steps.version.outputs.version }}.zip
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: pf2e-tavern-games.zip
+          asset_name: pf2e-tavern-games.zip
           asset_content_type: application/zip

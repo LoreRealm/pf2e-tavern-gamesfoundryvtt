@@ -3,6 +3,7 @@
   "title": "PF2e Tavern Games",
   "description": "Playable Golarion-themed gambling games for the PF2e system. Includes dice and card games found in taverns across the Inner Sea.",
   "version": "1.0.0",
+  "downloadURL": "https://github.com/LoreRealm/pf2e-tavern-games/archive/refs/heads/main.zip",
   "manifestURL": "https://raw.githubusercontent.com/LoreRealm/pf2e-tavern-games/main/module.json",
   "compatibility": {
     "minimum": "14",

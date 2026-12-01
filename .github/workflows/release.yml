@@ -1,0 +1,65 @@
+name: Release Module
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-release:
+    name: Build and Release ZIP
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Extract version from tag
+        id: version
+        run: |
+          if [[ $GITHUB_REF == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "version=$(git describe --tags)" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Validate module.json
+        run: |
+          if ! python3 -c "import json; json.load(open('module.json'))"; then
+            echo "ERROR: Invalid JSON in module.json"
+            exit 1
+          fi
+          
+          # Verify downloadURL points to GitHub release pattern
+          if grep -q 'downloadURL.*github.com.*archive' module.json; then
+            echo "ERROR: downloadURL should point to a GitHub Release asset, not source archive"
+            exit 1
+          fi
+      
+      - name: Create ZIP archive
+        run: |
+          mkdir -p release-build
+          cp -r . release-build/pf2e-tavern-games/
+          
+          # Remove workflow files from package
+          rm -rf release-build/pf2e-tavern-games/.github/
+          
+          cd release-build
+          zip -r "../pf2e-tavern-games.zip" pf2e-tavern-games
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: pf2e-tavern-games.zip
+          name: Release ${{ steps.version.outputs.version }}
+          body: |
+            ## Changes
+            - See commit history for full changes
+            
+            ## Installation
+            In Foundry VTT:
+            1. Go to Setup → Modules → Install Module
+            2. Paste manifest URL: `https://raw.githubusercontent.com/LoreRealm/pf2e-tavern-games/main/module.json`
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

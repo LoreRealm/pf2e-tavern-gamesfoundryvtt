@@ -19,4 +19,4 @@ jobs:
         with:
           actionToken: ${{ secrets.GITHUB_TOKEN }}
           manifestFileName: module.json
-          manifestProtectedTrue: 'true'
+          manifestProtected: 'true'

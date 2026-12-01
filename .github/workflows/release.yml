@@ -37,13 +37,14 @@ jobs:
             } catch (e) {}
             let commits;
             if (!lastTag) {
-              commits = execSync('git log --pretty=format:\"- %s (%h)\"', { encoding: 'utf8' });
+              const cmd1 = 'git log --pretty=format:\"- %s (%h)\"';
+              commits = execSync(cmd1, { encoding: 'utf8' });
             } else {
-              const logCmd = \`git log --pretty=format:\\"- %s (%h)\\" \${lastTag}..HEAD\`;
-              commits = execSync(logCmd, { encoding: 'utf8' });
+              const cmd2 = 'git log --pretty=format:\"- %s (%h)\" ' + lastTag + '..HEAD';
+              commits = execSync(cmd2, { encoding: 'utf8' });
             }
-            const lines = commits.split('\n').slice(0, 20);
-            const escapedCommits = lines.join('\\n');
+            const lines = commits.split('\\n').slice(0, 20);
+            const escapedCommits = lines.join('\\\\n');
             console.log('::set-output name=commits::' + escapedCommits);
           "
 

@@ -121,9 +121,22 @@ jobs:
 
       - name: Build ZIP
         run: |
-          # Create zip of module folder (excluding .github, node_modules, etc)
-          cd "${GITHUB_WORKSPACE}"
-          zip -r "pf2e-tavern-games.zip" scripts/ styles/ languages/ templates/ module.json -x "*.git*" "node_modules/*"
+          # Create temp directory for clean build
+          mkdir -p "${GITHUB_WORKSPACE}/build"
+          
+          # Copy required files to build directory
+          cp -r scripts/ "${GITHUB_WORKSPACE}/build/"
+          cp -r styles/ "${GITHUB_WORKSPACE}/build/"
+          cp -r languages/ "${GITHUB_WORKSPACE}/build/"
+          cp -r templates/ "${GITHUB_WORKSPACE}/build/"
+          cp module.json "${GITHUB_WORKSPACE}/build/"
+          
+          # Create zip from clean build directory
+          cd "${GITHUB_WORKSPACE}/build"
+          zip -r "${GITHUB_WORKSPACE}/pf2e-tavern-games.zip" .
+          
+          # Cleanup
+          rm -rf "${GITHUB_WORKSPACE}/build"
 
       - name: Upload Release Asset
         uses: actions/upload-release-asset@v1

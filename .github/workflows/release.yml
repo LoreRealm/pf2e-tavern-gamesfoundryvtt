@@ -71,7 +71,7 @@ jobs:
               
               if (existingDraft) {
                 // Update existing draft
-                await github.rest.repos.updateRelease({
+                const { data: updatedRelease } = await github.rest.repos.updateRelease({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   release_id: existingDraft.id,
@@ -79,10 +79,11 @@ jobs:
                   body: releaseNotes,
                   draft: false
                 });
+                core.setOutput('upload_url', updatedRelease.upload_url);
                 core.info(`Published existing draft release v${version}`);
               } else {
                 // Create new release
-                await github.rest.repos.createRelease({
+                const { data: newRelease } = await github.rest.repos.createRelease({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   tag_name: `v${version}`,
@@ -91,12 +92,13 @@ jobs:
                   draft: false,
                   make_latest: "true"
                 });
+                core.setOutput('upload_url', newRelease.upload_url);
                 core.info(`Created and published release v${version}`);
               }
             } catch (error) {
               if (error.status === 404) {
                 // Tag doesn't exist yet, create release
-                await github.rest.repos.createRelease({
+                const { data: newRelease } = await github.rest.repos.createRelease({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   tag_name: `v${version}`,
@@ -105,6 +107,7 @@ jobs:
                   draft: false,
                   make_latest: "true"
                 });
+                core.setOutput('upload_url', newRelease.upload_url);
                 core.info(`Created and published release v${version}`);
               } else {
                 throw error;
@@ -122,7 +125,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          upload_url: https://api.github.com/repos/${{ github.repository }}/releases/latest
-          asset_path: ./module.zip
+          upload_url: ${{ steps.create-release.outputs.upload_url }}
+          asset_path: ../module.zip
           asset_name: module-${{ steps.version.outputs.version }}.zip
           asset_content_type: application/zip

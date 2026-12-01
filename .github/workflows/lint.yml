@@ -1,4 +1,4 @@
-﻿name: Lint and Diagnose
+name: Lint and Diagnose
 
 on:
   push:
@@ -26,6 +26,7 @@ jobs:
   diagnose:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
     permissions:
+      contents: read
       issues: write
       actions: read
     uses: LoreRealm/workflow-backups/.github/workflows/diagnose-failure.yml@main

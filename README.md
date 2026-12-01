@@ -1,30 +1,26 @@
 # PF2E Tavern Games
 
-A module for managing tavern games and mini-games in Pathfinder 2nd Edition campaigns.
-
-## Features
-
-- Create and manage tavern games
-- Track game outcomes and rewards
-- Manage player participation
-- Roll virtual dice for game results
+Mini-games and entertainment systems for tavern and downtime activities in Pathfinder 2nd Edition.
 
 ## Installation
 
-1. Download the latest release from the [GitHub repository](https://github.com/LoreRealm/pf2e-tavern-gamesfoundryvtt)
-2. In Foundry VTT, go to Game Settings > Modules
-3. Install the module from the zip file
-4. Enable the module for your world
+This module is provided for personal use. To install:
 
-## Requirements
+1. Download the latest release ZIP from this repository
+2. In Foundry VTT Setup → Modules, click "Install Module"
+3. Upload the ZIP file
 
-- Foundry VTT v14.371 or later
-- PF2e System v6.1.0 or later
+## Personal Use Notice
 
-## Author
+This module is intended for **personal campaign use only**. You may:
+- Use it on your personal Foundry server
+- Modify it for your own games
+- Share installation instructions with your players
 
-LoreRealm
+You may NOT distribute or sell this module.
 
-## License
+---
 
-MIT License
+**Version**: 1.0.0  \
+**Foundry VTT**: v14+  \
+**Author**: LoreRealm

@@ -58,7 +58,7 @@ jobs:
             ## Installation
             In Foundry VTT:
             1. Go to Setup → Modules → Install Module
-            2. Paste manifest URL: `https://raw.githubusercontent.com/LoreRealm/pf2e-tavern-games/main/module.json`
+            2. Paste manifest URL: `https://raw.githubusercontent.com/LoreRealm/pf2e-tavern-gamesfoundryvtt/main/module.json`
           draft: false
           prerelease: false
         env:

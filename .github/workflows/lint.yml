@@ -24,7 +24,7 @@ jobs:
     uses: LoreRealm/workflow-backups/.github/workflows/megalinter.yml@main
 
   diagnose:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    if: github.event_name == 'workflow_run'
     permissions:
       contents: read
       issues: write
